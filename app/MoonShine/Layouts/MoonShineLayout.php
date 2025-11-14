@@ -12,6 +12,7 @@ use MoonShine\Contracts\ColorManager\ColorManagerContract;
 use MoonShine\Contracts\ColorManager\PaletteContract;
 use App\MoonShine\Resources\Category\CategoryResource;
 use MoonShine\MenuManager\MenuItem;
+use App\MoonShine\Resources\Post\PostResource;
 
 final class MoonShineLayout extends AppLayout
 {
@@ -33,6 +34,7 @@ final class MoonShineLayout extends AppLayout
             ...parent::menu(),
             MenuItem::make(CategoryResource::class, 'Categories')
                 ->badge(count(Category::all())),
+            MenuItem::make(PostResource::class, 'Posts'),
         ];
     }
 
